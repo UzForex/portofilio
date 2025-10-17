@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio - Zamonaviy Dizayn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Asosiy uslublar */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --neon: #00ffff;
+            --neon-pink: #ff00ff;
+            --light: #ecf0f1;
+            --dark: #1a1a2e;
+            --text: #333;
+            --text-light: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #0f0f1b;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 112, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(155, 89, 182, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--light);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--neon);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--neon);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--neon);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px var(--neon), 0 0 10px var(--neon), 0 0 15px var(--neon);
+            color: white;
+        }
+        
+        .neon-border {
+            border: 2px solid var(--neon);
+            box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
+        }
+        
+        /* Sarlavha va Navigatsiya */
+        header {
+            background: rgba(26, 26, 46, 0.9);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            text-shadow: 0 0 5px var(--neon);
+        }
+        
+        .logo span {
+            color: var(--neon);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--neon);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+            box-shadow: 0 0 5px var(--neon);
+        }
+        
+        .nav-links a:hover {
+            color: var(--neon);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+        
+        /* Hero bo'limi */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            animation: pulse 10s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--neon);
+            color: var(--neon);
+            box-shadow: 0 0 10px var(--neon);
+        }
+        
+        .btn-outline:hover {
+            background: var(--neon);
+            color: var(--dark);
+        }
+        
+        /* Men haqimda bo'limi */
+        #about {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--neon), var(--neon-pink));
+            opacity: 0.2;
+            z-index: 1;
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text {
+            flex: 1;
+            color: var(--light);
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--neon);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        /* Ko'nikmalar bo'limi */
+        .skills {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-item {
+            background: rgba(44, 62, 80, 0.5);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .skill-item:hover::before {
+            left: 100%;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--neon);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon);
+        }
+        
+        .skill-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .skill-item p {
+            color: var(--text-light);
+        }
+        
+      
+        
+        /* Ijtimoiy tarmoqlar bo'limi */
+        .social-section {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+        
+        .social-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .social-card {
+            background: rgba(44, 62, 80, 0.5);
+            border-radius: 10px;
+            padding: 30px;
+            width: 200px;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .social-card:hover::before {
+            left: 100%;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .social-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .social-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+        
+        .social-card p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .social-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--neon);
+            color: var(--dark);
+        }
+        
+        /* Instagram */
+        .instagram .social-icon {
+            color: #E1306C;
+            text-shadow: 0 0 10px #E1306C;
+        }
+        
+        .instagram:hover {
+            box-shadow: 0 10px 20px rgba(225, 48, 108, 0.2);
+        }
+        
+        /* WhatsApp */
+        .whatsapp .social-icon {
+            color: #25D366;
+            text-shadow: 0 0 10px #25D366;
+        }
+        
+        .whatsapp:hover {
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+        
+        /* Telegram */
+        .telegram .social-icon {
+            color: #0088cc;
+            text-shadow: 0 0 10px #0088cc;
+        }
+        
+        .telegram:hover {
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.2);
+        }
+        
+        /* Email */
+        .email .social-icon {
+            color: #EA4335;
+            text-shadow: 0 0 10px #EA4335;
+        }
+        
+        .email:hover {
+            box-shadow: 0 10px 20px rgba(234, 67, 53, 0.2);
+        }
+        
+        /* GitHub */
+        .github .social-icon {
+            color: #6e5494;
+            text-shadow: 0 0 10px #6e5494;
+        }
+        
+        .github:hover {
+            box-shadow: 0 10px 20px rgba(110, 84, 148, 0.2);
+        }
+        
+       
+        
+        /* Aloqa bo'limi */
+        #contact {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--neon);
+            margin-right: 15px;
+            margin-top: 5px;
+            text-shadow: 0 0 5px var(--neon);
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: rgba(44, 62, 80, 0.5);
+            color: var(--light);
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--neon);
+            box-shadow: 0 0 10px var(--neon);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 46, 0.9);
+            color: white;
+            padding: 50px 0 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--neon);
+        }
+        
+        .footer-links h4, .footer-social h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            color: var(--neon);
+        }
+        
+        .footer-links h4::after, .footer-social h4::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--neon);
+            bottom: -8px;
+            left: 0;
+            box-shadow: 0 0 5px var(--neon);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--neon);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--neon);
+            transform: translateY(-5px);
+            box-shadow: 0 0 10px var(--neon);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsiv uslublar */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .social-container {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(26, 26, 46, 0.95);
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.3);
+                padding: 20px 0;
+                backdrop-filter: blur(10px);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 200px;
+                margin-bottom: 10px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-card {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sarlavha va Navigatsiya -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Port<span>folio</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#about">Men haqimda</a></li>
+                    <li><a href="#skills">Ko'nikmalar</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#social">Bog'lanish</a></li>
+                    <li><a href="#contact">Xabar yuborish</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero bo'limi -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="neon-text">Atabekov Shodlik</h1>
+                <p>Full Stack Dasturchi & UI/UX Dizayner. 1+ yillik tajriba bilan zamonaviy veb yechimlar yarataman.</p>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn">Ishlarimni ko'ring</a>
+                    <a href="#contact" class="btn btn-outline">Bog'lanish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men haqimda bo'limi -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Men haqimda</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="sam.jpg" alt="Profil rasmi">
+                </div>
+                <div class="about-text">
+                    <p>Men — web dasturlash, o‘yin ishlab chiqish, dizayn va treyding yo‘nalishlarida faol ishlaydigan mustaqil developer va ijodkor insonman. Har bir loyihamda texnik mukammallik, zamonaviy dizayn va foydalanuvchi qulayligini birlashtirishga harakat qilaman. Mening asosiy maqsadim — har bir ish orqali real qiymat, sifatli natija va professional darajadagi mahsulot yaratishdir.
+                        Frontend va backend dasturlash sohalarida keng tajribaga egaman. HTML, CSS, JavaScript, Bootstrap va Tailwind yordamida dinamik, zamonaviy va responsiv web sahifalar ishlab chiqaman. Backend tomonda Python tili bilan ishlayman, shuningdek Node.js asoslarini ham bilaman.
+                        O‘yin ishlab chiqishda Python orqali mobil o‘yinlar yaratish ustida ishlayman — Evil Devil va Wild Zone kabi o‘yin loyihalari menga foydalanuvchi tajribasi, kod tuzilmasi va o‘yin mexanikasini chuqur o‘rganish imkonini bergan.
+                        
+                        Shuningdek, men C++, Java va PHP tillarida ham ishlay olaman. Bu bilimlarim menga turli tizimlarda mustaqil ishlash va kodni chuqurroq tahlil qilish imkonini beradi.
+                        
+                        Dizayn yo‘nalishida ham faolman. UI/UX dizayn, logotip yaratish, video montaj, intro/outro tayyorlash va 3D animatsiyalar yaratish bo‘yicha tajribam bor. Blender dasturida 3D sahnalar ustida ishlayman. 
+                        
+                        Bundan tashqari, turli yo‘nalishlarda professional xizmatlar ko‘rsataman: web saytlar va landing sahifalar ishlab chiqaman, Telegram botlar yarataman, ijtimoiy tarmoqlar uchun dizayn va reklama materiallari tayyorlayman. Har bir loyihada mijozning ehtiyojini chuqur o‘rganib, sifatli va original natija yaratish — men uchun asosiy ustuvorlikdir.
+                        
+                        Men shuningdek faol treyderman. Bozor tahlili, signal strategiyalari va risk menejment bo‘yicha mustaqil ishlayman. Har bir qarorni texnik analizga asoslab qabul qilaman. Treyding menga strategik fikrlash, sabr, aniqlik va tez qaror qabul qilishni o‘rgatgan soha.
+                        
+                        Bundan tashqari, men ingliz va rus tillarini yuqori darajada bilaman. Ingliz tilidan IELTS imtihonida 8.0 ball olganman, rus tilidan esa 90% natijali sertifikatga egaman. Har ikki tilda bemalol gaplasha, yozishma va ish olib borish imkoniyatiga egaman. Shuningdek, TOPIC sertifikatim va SAT sertifikatim ham mavjud bo‘lib, ular mening til va akademik tayyorgarligimni tasdiqlaydi.</p>
+                    <a href="#" class="btn">Rezyumeni yuklab olish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ko'nikmalar bo'limi -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mening ko'nikmalarim</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Frontend Dasturlash</h3>
+                    <p>HTML5, CSS3, JavaScript, React, Vue.js, Responsive Dizayn, Brauzerlararo moslik</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Backend Dasturlash</h3>
+                    <p>Node.js, Express, Python, Django, PHP, Laravel, Ma'lumotlar bazasi dizayni, API yaratish</p>
+                </div>
+                 <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Bot Development</h3>
+                    <p>Telegram bots, Discord bots, WhatsApp automation, AI chatbots, API integration</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO Writing</h3>
+                    <p>Keyword research, SEO optimization, content strategy, blog writing, article creation</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Multilingual Translation</h3>
+                    <p>8 languages: English, French, Chinese, German, Spanish, Arabic, Russian, Uzbek</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>UI/UX Dizayn</h3>
+                    <p>Foydalanuvchi tadqiqotlari, Wireframing, Prototiplash, Vizual dizayn, Adobe XD, Figma, Photoshop</p>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Ijtimoiy tarmoqlar bo'limi -->
+    <section class="social-section" id="social">
+        <div class="container">
+            <div class="section-title">
+                <h2>Men bilan bog'laning</h2>
+            </div>
+            <div class="social-container">
+                <div class="social-card instagram">
+                    <div class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Mening ijodiy ishlarim va kundalik hayotim</p>
+                    <a href="https://instagram.com/atabekv_o2" class="social-link">Obuna bo'lish</a>
+                </div>
+                <div class="social-card whatsapp">
+                    <div class="social-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>Tezkor aloqa va loyiha muhokamalari</p>
+                    <a href="https://wa.me/998901234567" class="social-link">Xabar yuborish</a>
+                </div>
+                <div class="social-card telegram">
+                    <div class="social-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>Telegram</h3>
+                    <p>Loyihalar haqida yangiliklar va kanalim</p>
+                    <a href="https://t.me/@atabekovshodlik" class="social-link">Obuna bo'lish</a>
+                </div>
+                <div class="social-card email">
+                    <div class="social-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>Rasmiy takliflar va hamkorlik uchun <b>24/7</b>
+                    
+                    </p>
+                    <a href="mailto:atabekovshodlik@.com" class="social-link">Xabar yuborish</a>
+                </div>
+                <div class="social-card github">
+                    <div class="social-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p>Ochiq manba loyihalarim va kodlarim</p>
+                    <a href="https://github.com/azizbek-ismoilov" class="social-link">Profilni ko'rish</a>
+                </div>
+            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aloqa bo'limi -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Xabar yuborish</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Manzil</h3>
+                            <p>Xorazm, Xiva</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Elektron pochta</h3>
+                            <p>atabekovshodlik@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Telefon</h3>
+                            <p>+998 94 738 8875</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Elektron pochtangiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Mavzu">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Xabaringiz" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Xabarni yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Port<span>folio</span></div>
+                    
+                </div>
+                <div class="footer-links">
+                    <h4>Tezkor havolalar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#about">Men haqimda</a></li>
+                        <li><a href="#skills">Ko'nikmalar</a></li>
+                        <li><a href="#social">Bog'lanish</a></li>
+                        <li><a href="#contact">Xabar yuborish</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Ijtimoiy tarmoqlar</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Atabkev shodlik. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobil menyu boshqaruvi
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Portfolio filtrlash
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Barcha tugmalardan active klassini olib tashlash
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Bosilgan tugmaga active klassini qo'shish
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Navigatsiya havolalari uchun silliq skroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Mobil menyu ochiq bo'lsa yopish
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Formani yuborish
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog\'lanamiz.');
+            this.reset();
+        });
+
+        // Neon effektlari
+        document.querySelectorAll('.skill-item, .social-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
